@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Item from './pages/Item'
 import MinSamling from './pages/MinSamling'
 import Sok from './pages/Sok'
+import NotFound from './pages/NotFound'
 
 function App() {
 
@@ -16,6 +17,7 @@ function App() {
           <Route path='/item/id' element={<Item/>} />
           <Route path='/sok' element={<Sok/>} />
           <Route path='/min-samling' element={<MinSamling/>} />
+          <Route path='*' element={<NotFound/>}/>
         </Route>
       </Routes>
     </>
