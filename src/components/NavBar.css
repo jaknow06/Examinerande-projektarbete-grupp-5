@@ -1,0 +1,26 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 20px 60px;
+    background: var(--bg-secondary);
+}
+
+.navbar a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.25rem;
+    padding: 10px 26px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.navbar a:hover {
+    background: var(--bg-hover);
+    color: var(--text-white);
+}
+
+.navbar a.active {
+    background: var(--bg-active);
+    color: var(--text-white);
+}
