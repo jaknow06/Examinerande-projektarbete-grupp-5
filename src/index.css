@@ -1,8 +1,33 @@
+:root {
+  --bg-primary: #14192e;
+  --text-light: #c7c9e8;
+  --text-white: #ffffff;
+  --bg-secondary: #0d111f;
+  --bg-hover: #181c35;
+  --bg-active: #2e2985;
+  --border-color: #1c2233;
+}
+
 * {
-  font-family: 'Poppins', sans-serif;
-  background: #14192e;
-  color: #c7c9e8;
   margin: 0;
   padding: 0;
 }
 
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-light);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  background-color: var(--bg-primary);
+  color: inherit;
+}

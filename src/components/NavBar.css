@@ -3,11 +3,11 @@
     align-items: center;
     gap: 0.5rem;
     padding: 20px 60px;
-    background: #0d111f;
+    background: var(--bg-secondary);
 }
 
 .navbar a {
-    color: #c7c9e8;
+    color: var(--text-light);
     text-decoration: none;
     font-size: 1.25rem;
     padding: 10px 26px;
@@ -16,11 +16,11 @@
 }
 
 .navbar a:hover {
-    background: #181c35;
-    color: white;
+    background: var(--bg-hover);
+    color: var(--text-white);
 }
 
 .navbar a.active {
-    background: #2e2985;
-    color: white;
+    background: var(--bg-active);
+    color: var(--text-white);
 }
