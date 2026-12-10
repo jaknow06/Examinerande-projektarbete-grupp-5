@@ -1,0 +1,50 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 400px;
+  padding: 1.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.title {
+  color: var(--text-white);
+  font-size: 1.2rem;
+}
+
+.label {
+  color: var(--text-white);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.field {
+  padding: 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.field:focus {
+  outline: 2px solid var(--bg-active);
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+}
+
+.button {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-active);
+  color: var(--text-white);
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
