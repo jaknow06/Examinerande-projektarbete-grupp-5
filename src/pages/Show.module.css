@@ -1,0 +1,44 @@
+.container {
+    display: grid;
+    width: 1000px;
+    margin: 20px auto;
+    gap: 1rem;
+    align-items: center;
+    grid-template-columns:1fr 240px;
+    grid-template-areas: 
+    "title img"
+    "summary img"
+    "genres img"
+    "official info"
+    ;
+}
+
+.title {
+    grid-area: title;
+}
+
+.img {
+    grid-area: img;
+    width: 100%;
+    aspect-ratio: initial;
+}
+
+.summary {
+    grid-area: summary;
+}
+
+.info {
+    grid-area: info;
+}
+
+.genreContainer {
+    grid-area: genres;
+}
+
+.genreList {
+    list-style-position: inside;
+}
+
+.official {
+    grid-area:official
+}
