@@ -5,9 +5,19 @@ function NoteForm({ favorites = [], onSave }) {
     const [favoriteId, setFavoriteId] = useState("")
     const [note, setNote] = useState("")
     const [rating, setRating] = useState("")
+    const [error, setError] = useState({})
 
     function handleSubmit(e) {
         e.preventDefault()
+
+        const errors = {}
+        if (favoriteId === '') errors.favoriteId = 'Välj en serie'
+        if (note.trim() === '') errors.note = 'Skriv en anteckning'
+        if (rating === '') errors.rating = 'Välj ett betyg'
+
+        setError(errors)
+
+        if (Object.keys(errors).length > 0) return
         onSave({ favoriteId, note, rating })
     }
 
@@ -29,7 +39,8 @@ function NoteForm({ favorites = [], onSave }) {
                     </option>
                 ))}
             </select>
-    
+            {error.favoriteId && <p className={styles.error}>{error.favoriteId}</p>}
+
             <label className={styles.label} htmlFor='note'>Anteckning</label>
             <textarea
                 className={styles.field}
@@ -37,6 +48,7 @@ function NoteForm({ favorites = [], onSave }) {
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
             />
+            {error.note && <p className={styles.error}>{error.note}</p>}
 
             <label className={styles.label} htmlFor='rating'>Betyg</label>
             <select
@@ -52,6 +64,7 @@ function NoteForm({ favorites = [], onSave }) {
                 <option value="4">4</option>
                 <option value="5">5</option>
             </select>
+            {error.rating && <p className={styles.error}>{error.rating}</p>}
 
             <button className={styles.button} type='submit'>Spara</button>
         </form>
