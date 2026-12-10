@@ -1,4 +1,5 @@
 import { useState } from "react";
+import styles from './NoteForm.module.css'
 
 function NoteForm({ favorites = [], onSave }) {
     const [favoriteId, setFavoriteId] = useState("")
@@ -11,9 +12,12 @@ function NoteForm({ favorites = [], onSave }) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <label htmlFor='favorite'>Serie</label>
+        <form className={styles.form} onSubmit={handleSubmit}>
+            <h2 className={styles.title}>Skriv en anteckning</h2>
+
+            <label className={styles.label} htmlFor='favorite'>Serie</label>
             <select
+                className={styles.field}
                 id='favorite'
                 value={favoriteId}
                 onChange={(e) => setFavoriteId(e.target.value)}
@@ -25,16 +29,18 @@ function NoteForm({ favorites = [], onSave }) {
                     </option>
                 ))}
             </select>
-
-            <label htmlFor='note'>Anteckning</label>
+    
+            <label className={styles.label} htmlFor='note'>Anteckning</label>
             <textarea
+                className={styles.field}
                 id='note'
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
             />
 
-            <label htmlFor='rating'>Betyg (1-5)</label>
+            <label className={styles.label} htmlFor='rating'>Betyg</label>
             <select
+                className={styles.field}
                 id='rating'
                 value={rating}
                 onChange={(e) => setRating(e.target.value)}
@@ -47,7 +53,7 @@ function NoteForm({ favorites = [], onSave }) {
                 <option value="5">5</option>
             </select>
 
-            <button type='submit'>Spara</button>
+            <button className={styles.button} type='submit'>Spara</button>
         </form>
     )
 }
