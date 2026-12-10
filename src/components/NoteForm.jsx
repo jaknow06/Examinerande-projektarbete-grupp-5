@@ -34,14 +34,18 @@ function NoteForm({ favorites = [], onSave }) {
             />
 
             <label htmlFor='rating'>Betyg (1-5)</label>
-            <input
+            <select
                 id='rating'
-                type='number'
-                min='1'
-                max='5'
                 value={rating}
                 onChange={(e) => setRating(e.target.value)}
-            />
+            >
+                <option value="">Välj betyg</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
 
             <button type='submit'>Spara</button>
         </form>
