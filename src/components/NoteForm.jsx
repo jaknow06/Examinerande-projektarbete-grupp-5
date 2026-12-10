@@ -1,12 +1,17 @@
 import { useState } from "react";
 
-function NoteForm({ favorites = [] }) {
+function NoteForm({ favorites = [], onSave }) {
     const [favoriteId, setFavoriteId] = useState('')
     const [note, setNote] = useState("")
     const [rating, setRating] = useState("")
 
+    function handleSubmit(e) {
+        e.preventDefault()
+        onSave({ favoriteId, note, rating })
+    }
+
     return (
-        <form>
+        <form onSubmit={handleSubmit}>
             <select value={favoriteId} onChange={(e) => setFavoriteId(e.target.value)}>
                 <option value=''>Välj serie</option>
                 {favorites.map((favorite) => (
@@ -23,6 +28,8 @@ function NoteForm({ favorites = [] }) {
                 value={rating}
                 onChange={(e) => setRating(e.target.value)}
             />
+
+            <button type="submit">Spara</button>
         </form>
     )
 }
