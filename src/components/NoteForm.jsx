@@ -19,6 +19,10 @@ function NoteForm({ favorites = [], onSave }) {
 
         if (Object.keys(errors).length > 0) return
         onSave({ favoriteId, note, rating })
+
+        setFavoriteId('')
+        setNote('')
+        setRating('')
     }
 
     return (
