@@ -1,11 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
 
+import { FavoritesContext } from "../context/FavoritesContext";
+
 export default function Show() {
     const { id } = useParams();
-
     const [showData, setShowData] = useState()
+    const { favorites, updateFavorite } = useContext(FavoritesContext)    
 
     useEffect(() => {
         fetch(`https://api.tvmaze.com/shows/${id}`)
@@ -26,11 +28,13 @@ export default function Show() {
             </>
         )
     }else {
+
+        const isFavorite = favorites.includes(showData.id)
+
         return(
             <section className={styles.container}>
                 <h1 className={styles.title}>{showData.name}</h1>
                 <img className={styles.img} src={showData.image.medium} alt={`${showData.name}s bild`} />
-
                 <section className={styles.summary} dangerouslySetInnerHTML={{ __html: showData.summary }} />
                 <section className={styles.info}>
                     <p className={styles.status}><b>Status:</b> {showData.status}</p>
@@ -50,6 +54,11 @@ export default function Show() {
                     </ul>
                 </div>
                 <p className={styles.official}><b>Link to official site:</b> <a href={showData.officialSite} target="_blank">{showData.officialSite ?? "No link was found"}</a></p>
+            
+                <button className={styles.favorite} onClick={() => updateFavorite(showData.id)}>
+                    {isFavorite ? "Remove favorite" : "Add Favorite"}
+                </button>
+                
             </section>
         )   
     }
