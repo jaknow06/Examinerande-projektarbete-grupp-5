@@ -15,8 +15,15 @@ export default function Layout() {
         localStorage.setItem("Favorites", JSON.stringify(favorites))
 
     }, [favorites])
-    function updateFavorite() {
 
+    function updateFavorite(id) {
+        setFavorites((oldFave)=> {
+            if (oldFave.includes(id)) {
+                return oldFave.filter((oldFave) => oldFave !== id)
+            } else {
+                return [...oldFave, id]
+            }
+        })
     }
     
     return (
