@@ -8,7 +8,7 @@ export default function Card({ id, name, image, rating, status, genres = [] }) {
 
     return (
         <article className="card">
-            <Link to={`/item/${id}`} className="card-link">
+            <Link to={`/show/${id}`} className="card-link">
                 {image ? (
                     <img src={image} alt={name} className="card-image" />
                 ) : (
