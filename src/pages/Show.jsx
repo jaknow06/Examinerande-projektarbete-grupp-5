@@ -28,8 +28,7 @@ export default function Show() {
             </>
         )
     }else {
-
-        const isFavorite = favorites.includes(showData.id)
+        const isFavorite = favorites.some((item) => Number(item.id) === Number(showData.id))
 
         return(
             <section className={styles.container}>
@@ -55,7 +54,19 @@ export default function Show() {
                 </div>
                 <p className={styles.official}><b>Link to official site:</b> <a href={showData.officialSite} target="_blank">{showData.officialSite ?? "No link was found"}</a></p>
             
-                <button className={styles.favorite} onClick={() => updateFavorite(showData.id)}>
+                <button
+                    className={styles.favorite}
+                    onClick={() =>
+                        updateFavorite({
+                            id: showData.id,
+                            name: showData.name,
+                            image: showData.image?.medium ?? null,
+                            rating: showData.rating?.average ?? null,
+                            status: showData.status ?? null,
+                            genres: showData.genres ?? [],
+                        })
+                    }
+                >
                     {isFavorite ? "Remove favorite" : "Add Favorite"}
                 </button>
                 

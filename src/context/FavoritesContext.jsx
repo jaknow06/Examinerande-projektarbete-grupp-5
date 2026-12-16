@@ -18,15 +18,25 @@ export function FavoritesProvider({ children }) {
         localStorage.setItem("Favorites", JSON.stringify(favorites))
     }, [favorites])
 
-    function updateFavorite(id) {
+    function updateFavorite(show) {
         //id cleared
-        const idc = Number(id)
-        if (Number.isNan(idc)) return
+        const idc = Number(show?.id)
+        if (Number.isNaN(idc)) return
+
+        const favoriteShow ={
+            id: idc,
+            name: show.name ?? "Unknown",
+            image: show.image ?? null,
+            rating: show.rating ?? null,                            
+            status: show.status ?? null,
+            genres: show.genres ?? [],            
+        }
+
         setFavorites((oldFave) => {
-            if(oldFave.includes(idc)) {
-                return oldFave.filter((oldFave) => oldFave !== idc)
+            if(oldFave.some((item) => Number(item.id) === idc)) {
+                return oldFave.filter((item) => Number(item.id) !== idc)
             }else {
-                return [...oldFave, idc]
+                return [...oldFave, favoriteShow]
             }
         })
     }
