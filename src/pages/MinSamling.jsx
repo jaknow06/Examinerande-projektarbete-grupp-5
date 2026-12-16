@@ -33,6 +33,11 @@ function MinSamling() {
             genres={favorite.genres}
           />
         ))}
+        {notes[favorite.id] && (
+          <p>
+            Mitt betyg: {notes[favorite.id].rating}/5 - {notes[favorite.id].note}
+          </p>
+        )}
         <button onClick={() => updateFavorite(favorite)}>
           Ta bort
         </button>
