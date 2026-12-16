@@ -4,7 +4,7 @@ import Card from '../components/Card'
 import { FavoritesContext } from '../context/FavoritesContext'
 
 function MinSamling() {
-  const { favorites } = useContext(FavoritesContext)
+  const { favorites, updateFavorite } = useContext(FavoritesContext)
 
   return (
     <section>
@@ -27,6 +27,9 @@ function MinSamling() {
             genres={favorite.genres}
           />
         ))}
+        <button onClick={() => updateFavorite(favorite)}>
+          Ta bort
+        </button>
       </div>
     </section>
   )
