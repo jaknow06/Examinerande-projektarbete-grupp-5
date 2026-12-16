@@ -1,25 +1,33 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
+import placeholderImg from "../assets/placeholder.jpg"
 
 export default function Show() {
     const { id } = useParams();
 
     const [showData, setShowData] = useState()
 
-    useEffect(() => {
-        fetch(`https://api.tvmaze.com/shows/${id}`)
-            .then(res => res.json())
-            .then(data => setShowData(data))
-    }, [id]);
-   
     if (id == null) {
         return (
             <>
                 <p>no id given</p>
             </>
         )
-    } else if (showData == undefined) {
+    }
+
+    useEffect(() => {
+        fetch(`https://api.tvmaze.com/shows/${id}`)
+            .then(res => {
+                if(!res.ok) throw new Error ("Failed to fetch show data");
+                return res.json();
+            }) 
+            .then(data => setShowData(data))
+            .catch(() => setShowData(null))
+    }, [id]);
+   
+
+    if (showData == undefined) {
         return (
             <>
                 <p>no show found</p>
@@ -28,28 +36,34 @@ export default function Show() {
     }else {
         return(
             <section className={styles.container}>
-                <h1 className={styles.title}>{showData.name}</h1>
-                <img className={styles.img} src={showData.image.medium} alt={`${showData.name}s bild`} />
-
-                <section className={styles.summary} dangerouslySetInnerHTML={{ __html: showData.summary }} />
+                <h1 className={styles.title}>{showData.name ?? "No name found"}</h1>
+                <img className={styles.img} src={showData.image?.medium ?? placeholderImg} alt={`${showData.name ?? "unknown"}s image`} />
+                <section className={styles.summary} dangerouslySetInnerHTML={{ __html: showData.summary ?? "No description available" }} />
                 <section className={styles.info}>
-                    <p className={styles.status}><b>Status:</b> {showData.status}</p>
-                    <p className={styles.rating}><b>Rating:</b> {showData.rating.average} / 10</p>    
-                    <p className={styles.aired}><b>Aired:</b> {showData.premiered} - {showData.ended ?? "Stil Airing"}</p>
-                    <p className={styles.length}><b>Episode length:</b> {showData.runtime} minutes</p>
-                    <p className={styles.language}><b>Language:</b> {showData.language}</p>
-                    <p className={styles.network}><b>Aired on:</b> {showData.network.name}</p>
+                    <p className={styles.status}><b>Status:</b> {showData.status ?? "N/A"}</p>
+                    <p className={styles.rating}><b>Rating:</b> {showData.rating?.average ?? "N/A"} / 10</p>    
+                    <p className={styles.aired}><b>Aired:</b> {showData.premiered ?? "N/A"} - {showData.ended ?? "Still Airing"}</p>
+                    <p className={styles.length}><b>Episode length:</b> {showData.runtime ?? "N/A"} minutes</p>
+                    <p className={styles.language}><b>Language:</b> {showData.language ?? "N/A"}</p>
+                    <p className={styles.network}><b>Aired on:</b> {showData.network?.name ?? showData.webChannel?.name ?? "Unknown"}</p>
                 
                 </section>
-                <div className={styles.genreContianer}>
+                <div className={styls.genreContainer}>
                     <h3 className={styles.genreHeader}>Genres</h3>
                     <ul className={styles.genreList}>
-                        {showData.genres.map((genre, i ) => (
+                        {(showData.genres ?? []).map((genre, i ) => (
                             <li className={styles.Showgenres} key={i}>{genre}</li>
                         ))}
                     </ul>
                 </div>
-                <p className={styles.official}><b>Link to official site:</b> <a href={showData.officialSite} target="_blank">{showData.officialSite ?? "No link was found"}</a></p>
+                <p className={styles.official}><b>Link to official site:</b> {showData.officialSite ? (
+                        <a href={showData.officialSite} target="_blank" rel="noreferrer">
+                            {showData.officialSite}
+                        </a>
+                    ) : (
+                        "No link was found"
+                    )}
+                </p>
             </section>
         )   
     }
