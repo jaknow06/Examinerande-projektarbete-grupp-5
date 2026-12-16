@@ -1,10 +1,16 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Card from '../components/Card'
 import { FavoritesContext } from '../context/FavoritesContext'
+import NoteForm from '../components/NoteForm'
 
 function MinSamling() {
   const { favorites, updateFavorite } = useContext(FavoritesContext)
+  const [notes, setNotes] = useState({})
+
+  function handleSave({ favoriteId, note, rating }) {
+    setNotes((prev) => ({ ...prev, [favoriteId]: { note, rating } }))
+  }
 
   return (
     <section>
@@ -31,6 +37,7 @@ function MinSamling() {
           Ta bort
         </button>
       </div>
+      <NoteForm favorites={favorites} onSave={handleSave} />
     </section>
   )
 }
