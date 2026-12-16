@@ -23,25 +23,27 @@ function MinSamling() {
 
       <div className='card-grid'>
         {favorites.map((favorite) => (
-          <Card
-            key={favorite.id}
-            id={favorite.id}
-            name={favorite.name}
-            image={favorite.image}
-            rating={favorite.rating}
-            status={favorite.status}
-            genres={favorite.genres}
-          />
+          <div key={favorite.id}>
+            <Card
+              id={favorite.id}
+              name={favorite.name}
+              image={favorite.image}
+              rating={favorite.rating}
+              status={favorite.status}
+              genres={favorite.genres}
+            />
+            {notes[favorite.id] && (
+              <p>
+                Mitt betyg: {notes[favorite.id].rating}/5 - {notes[favorite.id].note}
+              </p>
+            )}
+            <button onClick={() => updateFavorite(favorite)}>
+              Ta bort
+            </button>
+          </div>
         ))}
-        {notes[favorite.id] && (
-          <p>
-            Mitt betyg: {notes[favorite.id].rating}/5 - {notes[favorite.id].note}
-          </p>
-        )}
-        <button onClick={() => updateFavorite(favorite)}>
-          Ta bort
-        </button>
       </div>
+
       <NoteForm favorites={favorites} onSave={handleSave} />
     </section>
   )
