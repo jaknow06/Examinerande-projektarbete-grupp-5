@@ -1,7 +1,11 @@
+import { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import Card from '../components/Card'
+import { FavoritesContext } from '../context/FavoritesContext'
 
-function MinSamling({ favorites = [] }) {
+function MinSamling() {
+  const { favorites } = useContext(FavoritesContext)
+
   return (
     <section>
       <h1>Min samling</h1>
