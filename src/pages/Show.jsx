@@ -1,25 +1,12 @@
 import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
+import { FavoritesContext } from "../context/FavoritesContext"
 
 export default function Show() {
     const { id } = useParams();
     const [showData, setShowData] = useState()
     const { favorites, updateFavorite } = useContext(FavoritesContext)    
-
-    useEffect(() => {
-        fetch(`https://api.tvmaze.com/shows/${id}`)
-            .then(res => res.json())
-            .then(data => setShowData(data))
-    }, [id]);
-   
-    if (id == null) {
-        return (
-            <>
-                <p>no id given</p>
-            </>
-        )
-    }
 
     useEffect(() => {
         fetch(`https://api.tvmaze.com/shows/${id}`)
@@ -31,6 +18,13 @@ export default function Show() {
             .catch(() => setShowData(null))
     }, [id]);
    
+    if (id == null) {
+        return (
+            <>
+                <p>no id given</p>
+            </>
+        )
+    }
 
     if (showData == undefined) {
         return (
