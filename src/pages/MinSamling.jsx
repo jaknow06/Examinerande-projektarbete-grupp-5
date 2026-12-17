@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Card from '../components/Card'
 import { FavoritesContext } from '../context/FavoritesContext'
@@ -7,6 +7,10 @@ import NoteForm from '../components/NoteForm'
 function MinSamling() {
   const { favorites, updateFavorite } = useContext(FavoritesContext)
   const [notes, setNotes] = useState(() => JSON.parse(localStorage.getItem('Notes')) || {})
+
+  useEffect(() => {
+    localStorage.setItem('Notes', JSON.stringify(notes))
+  }, [notes])
 
   function handleSave({ favoriteId, note, rating }) {
     setNotes((prev) => ({ ...prev, [favoriteId]: { note, rating } }))
