@@ -6,7 +6,7 @@ import NoteForm from '../components/NoteForm'
 
 function MinSamling() {
   const { favorites, updateFavorite } = useContext(FavoritesContext)
-  const [notes, setNotes] = useState({})
+  const [notes, setNotes] = useState(() => JSON.parse(localStorage.getItem('Notes')) || {})
 
   function handleSave({ favoriteId, note, rating }) {
     setNotes((prev) => ({ ...prev, [favoriteId]: { note, rating } }))
