@@ -1,13 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
-import placeholderImg from "../assets/placeholder.jpg"
 
 export default function Show() {
     const { id } = useParams();
-
     const [showData, setShowData] = useState()
+    const { favorites, updateFavorite } = useContext(FavoritesContext)    
 
+    useEffect(() => {
+        fetch(`https://api.tvmaze.com/shows/${id}`)
+            .then(res => res.json())
+            .then(data => setShowData(data))
+    }, [id]);
+   
     if (id == null) {
         return (
             <>
@@ -34,6 +39,8 @@ export default function Show() {
             </>
         )
     }else {
+        const isFavorite = favorites.some((item) => Number(item.id) === Number(showData.id))
+
         return(
             <section className={styles.container}>
                 <h1 className={styles.title}>{showData.name ?? "No name found"}</h1>
@@ -48,7 +55,7 @@ export default function Show() {
                     <p className={styles.network}><b>Aired on:</b> {showData.network?.name ?? showData.webChannel?.name ?? "Unknown"}</p>
                 
                 </section>
-                <div className={styls.genreContainer}>
+                <div className={styles.genreContainer}>
                     <h3 className={styles.genreHeader}>Genres</h3>
                     <ul className={styles.genreList}>
                         {(showData.genres ?? []).map((genre, i ) => (
@@ -64,6 +71,21 @@ export default function Show() {
                         "No link was found"
                     )}
                 </p>
+                <button
+                    className={styles.favorite}
+                    onClick={() =>
+                        updateFavorite({
+                            id: showData.id,
+                            name: showData.name,
+                            image: showData.image?.medium ?? null,
+                            rating: showData.rating?.average ?? null,
+                            status: showData.status ?? null,
+                            genres: showData.genres ?? [],
+                        })
+                    }
+                >
+                    {isFavorite ? "Remove favorite" : "Add Favorite"}
+                </button>
             </section>
         )   
     }
