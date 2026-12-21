@@ -3,6 +3,8 @@ import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
 import { FavoritesContext } from "../context/FavoritesContext"
 import BackButton from "../components/BackButton";
+import placeholderImg from "../assets/placeholder.jpg"
+
 
 export default function Show() {
     const { id } = useParams();
