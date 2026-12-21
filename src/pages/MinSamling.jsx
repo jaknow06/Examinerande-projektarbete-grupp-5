@@ -16,6 +16,12 @@ function MinSamling() {
     setNotes((prev) => ({ ...prev, [favoriteId]: { note, rating } }))
   }
 
+  function deleteNote(id) {
+  const copy = { ...notes }
+  delete copy[id]
+  setNotes(copy)
+}
+
   return (
     <section>
       <h1>Min samling</h1>
@@ -41,6 +47,7 @@ function MinSamling() {
                 Mitt betyg: {notes[favorite.id].rating}/5 - {notes[favorite.id].note}
               </p>
             )}
+            <button onClick={() => deleteNote(favorite.id)}>Ta bort anteckning</button>
             <button onClick={() => updateFavorite(favorite)}>
               Ta bort
             </button>
