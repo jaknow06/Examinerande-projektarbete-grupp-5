@@ -58,3 +58,13 @@
 .favoriteIcon {
     height: 40px;
 }
+
+
+.errorContainer {
+    margin: 5rem ;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+}

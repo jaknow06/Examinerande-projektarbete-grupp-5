@@ -4,7 +4,7 @@ import styles from "./Show.module.css";
 import { FavoritesContext } from "../context/FavoritesContext"
 import BackButton from "../components/BackButton";
 import placeholderImg from "../assets/placeholder.jpg"
-
+import { Link } from "react-router-dom";
 import favoriteIcon from "../assets/favorite.png"
 import notFavoriteIcon from "../assets/not-favorite.png"
 
@@ -33,9 +33,11 @@ export default function Show() {
 
     if (showData == undefined) {
         return (
-            <>
-                <p>no show found</p>
-            </>
+            <section className={styles.errorContainer}>
+                <h1>Error</h1>
+                <p>Ingen serie hittades med id-numret "{id}"</p>
+                <Link to="/">Klicka här för att gå tillbaka till startsidan</Link>
+            </section>
         )
     }else {
         const isFavorite = favorites.some((item) => Number(item.id) === Number(showData.id))
