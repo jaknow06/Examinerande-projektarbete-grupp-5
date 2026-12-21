@@ -1,7 +1,8 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "./NavBar";
-import { FavoritesProvider } from "../context/FavoritesContext";
+import { FavoritesContext, FavoritesProvider } from "../context/FavoritesContext";
 import "./Layout.css";
+import FavoriteCounter from "./FavoriteCounter";
 
 export default function Layout() {
     return (
@@ -9,6 +10,7 @@ export default function Layout() {
             <div className="layout">
                 <header>
                     <Navbar />
+                    <FavoriteCounter />
                 </header>
                 <main>
                     <Outlet />
