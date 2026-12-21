@@ -1,0 +1,28 @@
+.title {
+  color: var(--text-white);
+  padding: 20px 60px 0;
+}
+
+.empty,
+.formSection {
+  padding: 20px 60px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-white);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--bg-hover);
+}
