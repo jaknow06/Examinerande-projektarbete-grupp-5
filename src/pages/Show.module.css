@@ -54,3 +54,7 @@
     justify-content: space-between;
     grid-area: buttonContainer;
 }
+
+.favoriteIcon {
+    height: 40px;
+}
