@@ -1,6 +1,17 @@
+import { useContext, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Card from '../components/Card'
+import { FavoritesContext } from '../context/FavoritesContext'
+import NoteForm from '../components/NoteForm'
 
-function MinSamling({ favorites = [] }) {
+function MinSamling() {
+  const { favorites, updateFavorite } = useContext(FavoritesContext)
+  const [notes, setNotes] = useState({})
+
+  function handleSave({ favoriteId, note, rating }) {
+    setNotes((prev) => ({ ...prev, [favoriteId]: { note, rating } }))
+  }
+
   return (
     <section>
       <h1>Min samling</h1>
@@ -9,6 +20,31 @@ function MinSamling({ favorites = [] }) {
           Du har inga favoriter än. <Link to='/'>Gå till översikten</Link>
         </p>
       )}
+
+      <div className='card-grid'>
+        {favorites.map((favorite) => (
+          <div key={favorite.id}>
+            <Card
+              id={favorite.id}
+              name={favorite.name}
+              image={favorite.image}
+              rating={favorite.rating}
+              status={favorite.status}
+              genres={favorite.genres}
+            />
+            {notes[favorite.id] && (
+              <p>
+                Mitt betyg: {notes[favorite.id].rating}/5 - {notes[favorite.id].note}
+              </p>
+            )}
+            <button onClick={() => updateFavorite(favorite)}>
+              Ta bort
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <NoteForm favorites={favorites} onSave={handleSave} />
     </section>
   )
 }
