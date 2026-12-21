@@ -41,7 +41,7 @@ export default function Show() {
         return(
             <section className={styles.container}>
                     <section className={styles.buttonContainer}>
-                        <BackButton className={styles.backButton}/>
+                        <BackButton/>
                         <button
                             className={styles.favorite}
                             onClick={() =>
