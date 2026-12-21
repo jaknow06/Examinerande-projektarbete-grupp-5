@@ -4,7 +4,7 @@ export default function BackButton() {
     const navigate = useNavigate();
 
     return (
-        <button onClick={() => navigate(-1)}>
+        <button title="Gå tillbaka till föregående sida" onClick={() => navigate(-1)}>
             Tillbaka
         </button>
     )
