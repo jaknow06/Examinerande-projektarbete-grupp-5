@@ -23,6 +23,11 @@ a {
   color: inherit;
 }
 
+button{
+  border:unset;
+  outline: unset;
+}
+
 button,
 input,
 select,
