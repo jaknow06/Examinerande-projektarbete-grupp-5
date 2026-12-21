@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
 import { FavoritesContext } from "../context/FavoritesContext"
+import BackButton from "../components/BackButton";
 
 export default function Show() {
     const { id } = useParams();
@@ -37,6 +38,25 @@ export default function Show() {
 
         return(
             <section className={styles.container}>
+                    <section className={styles.buttonContainer}>
+                        <BackButton className={styles.backButton}/>
+                        <button
+                            className={styles.favorite}
+                            onClick={() =>
+                                updateFavorite({
+                                    id: showData.id,
+                                    name: showData.name,
+                                    image: showData.image?.medium ?? null,
+                                    rating: showData.rating?.average ?? null,
+                                    status: showData.status ?? null,
+                                    genres: showData.genres ?? [],
+                                })
+                            }
+                        >
+                            {isFavorite ? "Remove favorite" : "Add Favorite"}
+                        </button>
+                    </section>
+                
                 <h1 className={styles.title}>{showData.name ?? "No name found"}</h1>
                 <img className={styles.img} src={showData.image?.medium ?? placeholderImg} alt={`${showData.name ?? "unknown"}s image`} />
                 <section className={styles.summary} dangerouslySetInnerHTML={{ __html: showData.summary ?? "No description available" }} />
@@ -65,21 +85,6 @@ export default function Show() {
                         "No link was found"
                     )}
                 </p>
-                <button
-                    className={styles.favorite}
-                    onClick={() =>
-                        updateFavorite({
-                            id: showData.id,
-                            name: showData.name,
-                            image: showData.image?.medium ?? null,
-                            rating: showData.rating?.average ?? null,
-                            status: showData.status ?? null,
-                            genres: showData.genres ?? [],
-                        })
-                    }
-                >
-                    {isFavorite ? "Remove favorite" : "Add Favorite"}
-                </button>
             </section>
         )   
     }
