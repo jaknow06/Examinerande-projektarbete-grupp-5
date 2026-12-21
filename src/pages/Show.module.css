@@ -10,7 +10,6 @@
     "summary img"
     "genres img"
     "official info"
-    "favorite info"
     ;
 }
 
@@ -41,9 +40,5 @@
 }
 
 .official {
-    grid-area:official;
-}
-
-.favorite {
-    grid-area:favorite;
+    grid-area:official
 }
