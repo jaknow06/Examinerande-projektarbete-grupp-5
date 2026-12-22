@@ -32,3 +32,10 @@
     * Har kopplat sökformuläret till APIn så titlar syns och ger återkoppling vid laddning. 
   * Jakub:
     * Gör små ändringar i css och är nästan klar med att göra både ThemeContext och ThemeProvider.
+
+# Retro:
+* Sprint 1: 
+Under sprint 1 tyckte vi att planeringen fungerade bra och att vi kom igång med arbetet på ett bra sätt. Vi såg dock att vi kunde förbättra vår kommunikation och vårt samarbete genom att stämma av oftare, hjälpa varandra vid problem och hålla varandra uppdaterade. Detta ville vi fokusera mer på inför nästa sprint.
+
+* Sprint 2: 
+Under sprint 2 märkte vi att vår kommunikation och vårt samarbete hade förbättrats jämfört med sprint 1. Vi stämde av oftare med varandra, hjälptes åt vid problem och höll varandra mer uppdaterade om arbetet. Vi blev också bättre på att kommunicera på pull request och stämma av om ändringarna var bra. Vi tycker att detta gjorde arbetet mer strukturerat och effektivt.
