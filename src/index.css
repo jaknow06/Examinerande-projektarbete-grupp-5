@@ -8,6 +8,16 @@
   --border-color: #1c2233;
 }
 
+:root[data-theme="light"] {
+  --bg-primary: #f2f4fb;
+  --bg-secondary: #ffffff;
+  --bg-hover: #e6e9f7;
+  --bg-active: #d6d4ff;
+  --border-color: #d5d9ea;
+  --text-light: #3b3f5c;
+  --text-white: #14192e;
+}
+
 * {
   margin: 0;
   padding: 0;

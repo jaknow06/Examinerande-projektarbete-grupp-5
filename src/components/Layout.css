@@ -8,11 +8,18 @@
     flex: 1;
 }
 
-header {
+.header {
     display: flex;
-    justify-content: space-between;
-    background: var(--bg-secondary);
     align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px;
+    background: var(--bg-secondary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 .footer {

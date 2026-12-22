@@ -3,14 +3,19 @@ import Navbar from "./NavBar";
 import { FavoritesContext, FavoritesProvider } from "../context/FavoritesContext";
 import "./Layout.css";
 import FavoriteCounter from "./FavoriteCounter";
+import ThemeToggle from "./ThemeToggle";
+
 
 export default function Layout() {
     return (
         <FavoritesProvider>
             <div className="layout">
-                <header>
+                <header className="header">
                     <Navbar />
-                    <FavoriteCounter />
+                    <div className="header-actions">
+                        <FavoriteCounter />
+                        <ThemeToggle />
+                    </div>
                 </header>
                 <main>
                     <Outlet />
