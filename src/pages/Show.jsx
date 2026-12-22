@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
+import { FavoritesContext } from "../context/FavoritesContext"
+import BackButton from "../components/BackButton";
+import placeholderImg from "../assets/placeholder.jpg"
+
 
 export default function Show() {
     const { id } = useParams();
@@ -28,10 +32,28 @@ export default function Show() {
     }else {
         return(
             <section className={styles.container}>
-                <h1 className={styles.title}>{showData.name}</h1>
-                <img className={styles.img} src={showData.image.medium} alt={`${showData.name}s bild`} />
-
-                <section className={styles.summary} dangerouslySetInnerHTML={{ __html: showData.summary }} />
+                    <section className={styles.buttonContainer}>
+                        <BackButton/>
+                        <button
+                            className={styles.favorite}
+                            onClick={() =>
+                                updateFavorite({
+                                    id: showData.id,
+                                    name: showData.name,
+                                    image: showData.image?.medium ?? null,
+                                    rating: showData.rating?.average ?? null,
+                                    status: showData.status ?? null,
+                                    genres: showData.genres ?? [],
+                                })
+                            }
+                        >
+                            {isFavorite ? "Remove favorite" : "Add Favorite"}
+                        </button>
+                    </section>
+                
+                <h1 className={styles.title}>{showData.name ?? "No name found"}</h1>
+                <img className={styles.img} src={showData.image?.medium ?? placeholderImg} alt={`${showData.name ?? "unknown"}s image`} />
+                <section className={styles.summary} dangerouslySetInnerHTML={{ __html: showData.summary ?? "No description available" }} />
                 <section className={styles.info}>
                     <p className={styles.status}><b>Status:</b> {showData.status}</p>
                     <p className={styles.rating}><b>Rating:</b> {showData.rating.average} / 10</p>    
@@ -49,7 +71,14 @@ export default function Show() {
                         ))}
                     </ul>
                 </div>
-                <p className={styles.official}><b>Link to official site:</b> <a href={showData.officialSite} target="_blank">{showData.officialSite ?? "No link was found"}</a></p>
+                <p className={styles.official}><b>Link to official site:</b> {showData.officialSite ? (
+                        <a href={showData.officialSite} target="_blank" rel="noreferrer">
+                            {showData.officialSite}
+                        </a>
+                    ) : (
+                        "No link was found"
+                    )}
+                </p>
             </section>
         )   
     }

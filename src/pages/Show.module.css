@@ -5,7 +5,8 @@
     gap: 1rem;
     align-items: center;
     grid-template-columns:1fr 240px;
-    grid-template-areas: 
+    grid-template-areas:
+    "buttonContainer buttonContainer" 
     "title img"
     "summary img"
     "genres img"
@@ -40,5 +41,15 @@
 }
 
 .official {
-    grid-area:official
+    grid-area:official;
+}
+
+.favorite {
+    grid-area:favorite;
+}
+
+.buttonContainer{
+    display: flex;
+    justify-content: space-between;
+    grid-area: buttonContainer;
 }
