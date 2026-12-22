@@ -1,7 +1,10 @@
 
-import { useState } from 'react'
+import { useContext, useState } from 'react'
+import Card from '../components/Card'
+import { FavoritesContext } from '../context/FavoritesContext'
 
 export default function Sok() {
+  const { favorites, updateFavorite } = useContext(FavoritesContext)
   const [soktext, setSoktext] = useState('')
   const [resultat, setResultat] = useState([])
   const [meddelande, setMeddelande] = useState('')
@@ -64,11 +67,38 @@ export default function Sok() {
       {fel && <p role="alert">{fel}</p>}
 
       {resultat.length > 0 && (
-        <ul>
-          {resultat.map(({ show }) => (
-            <li key={show.id}>{show.name}</li>
-          ))}
-        </ul>
+        <div className="card-grid">
+          {resultat.map(({ show }) => {
+            const isFavorite = favorites.some(
+              (favorite) => Number(favorite.id) === Number(show.id)
+            )
+
+            return (
+              <div key={show.id}>
+                <Card
+                  id={show.id}
+                  name={show.name}
+                  image={show.image?.medium}
+                  rating={show.rating?.average}
+                  status={show.status}
+                  genres={show.genres}
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateFavorite({
+                      ...show,
+                      image: show.image?.medium ?? null,
+                      rating: show.rating?.average ?? null,
+                    })
+                  }
+                >
+                  {isFavorite ? 'Ta bort favorit' : 'Lägg till favorit'}
+                </button>
+              </div>
+            )
+          })}
+        </div>
       )}
     </section>
   )
