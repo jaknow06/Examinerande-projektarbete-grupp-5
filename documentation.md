@@ -30,3 +30,5 @@
     * Har skrivit klart Min samling med favoriter från context, card-lista och ta bort knapp. Jobbar nu med localstorage för anteckningar och style.
   * Adrian:
     * Har kopplat sökformuläret till APIn så titlar syns och ger återkoppling vid laddning. 
+  * Jakub:
+    * Gör små ändringar i css och är nästan klar med att göra både ThemeContext och ThemeProvider.
