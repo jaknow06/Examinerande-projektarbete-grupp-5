@@ -1,11 +1,4 @@
 .container {
-    padding-right:60px;
-}
-
-.text {
-
-}
-
-.data {
-
+    display: flex;
+    align-items: center;
 }
