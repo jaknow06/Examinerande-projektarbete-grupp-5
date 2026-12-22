@@ -2,6 +2,7 @@
 import { useContext, useState } from 'react'
 import Card from '../components/Card'
 import { FavoritesContext } from '../context/FavoritesContext'
+import './Sok.css'
 
 export default function Sok() {
   const { favorites, updateFavorite } = useContext(FavoritesContext)
@@ -47,10 +48,10 @@ export default function Sok() {
   }
 
   return (
-    <section>
+    <section className="sok">
       <h1>Sök TV-serier</h1>
 
-      <form onSubmit={handleSubmit}>
+      <form className="sok-form" onSubmit={handleSubmit}>
         <label htmlFor="sokfalt">Sök efter en serie</label>
         <input
           id="sokfalt"
@@ -63,7 +64,7 @@ export default function Sok() {
         </button>
       </form>
 
-      {meddelande && <p>{meddelande}</p>}
+      {meddelande && <p >{meddelande}</p>}
       {fel && <p role="alert">{fel}</p>}
 
       {resultat.length > 0 && (

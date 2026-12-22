@@ -1,0 +1,40 @@
+.sok {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.sok-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0 2rem;
+}
+
+.sok-form label {
+    width: 100%;
+}
+
+.sok input,
+.sok button {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.sok button {
+    cursor: pointer;
+}
+
+.sok input:focus-visible,
+.sok button:focus-visible {
+    outline: 2px solid var(--text-light);
+}
+
+.sok .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}

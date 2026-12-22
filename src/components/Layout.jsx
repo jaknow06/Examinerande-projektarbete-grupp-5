@@ -22,7 +22,24 @@ export default function Layout() {
                     <main>
                         <Outlet />
                     </main>
-                    <footer className="footer">Footer</footer>
+                    <footer className="footer">
+                        <p>
+                            Data från{" "}
+                            <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer">TVMaze</a>
+                        </p>
+                        <p>
+                            © {new Date().getFullYear()} Grupp 5 · Skapad av Elliot, Mikael, Jakub, Adrian
+                        </p>
+                        <p>
+                            <a
+                                href="https://github.com/jaknow06/Examinerande-projektarbete-grupp-5"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Projektet på GitHub
+                            </a>
+                        </p>
+                    </footer>
                 </div>
             </FavoritesProvider>
         </ThemeProvider>
