@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom"
 import styles from "./Show.module.css";
 import { FavoritesContext } from "../context/FavoritesContext"
@@ -10,13 +10,17 @@ import notFavoriteIcon from "../assets/not-favorite.png"
 
 export default function Show() {
     const { id } = useParams();
-
     const [showData, setShowData] = useState()
+    const { favorites, updateFavorite } = useContext(FavoritesContext)
 
     useEffect(() => {
         fetch(`https://api.tvmaze.com/shows/${id}`)
-            .then(res => res.json())
+            .then(res => {
+                if(!res.ok) throw new Error ("Failed to fetch show data");
+                return res.json();
+            }) 
             .then(data => setShowData(data))
+            .catch(() => setShowData(null))
     }, [id]);
    
     if (id == null) {
@@ -34,6 +38,7 @@ export default function Show() {
             </section>
         )
     }else {
+        const isFavorite = favorites.some((item) => Number(item.id) === Number(showData.id))
         return(
             <section className={styles.container}>
                     <section className={styles.buttonContainer}>
@@ -60,18 +65,17 @@ export default function Show() {
                 <img className={styles.img} src={showData.image?.medium ?? placeholderImg} alt={`${showData.name ?? "unknown"}s image`} />
                 <section className={styles.summary} dangerouslySetInnerHTML={{ __html: showData.summary ?? "No description available" }} />
                 <section className={styles.info}>
-                    <p className={styles.status}><b>Status:</b> {showData.status}</p>
-                    <p className={styles.rating}><b>Rating:</b> {showData.rating.average} / 10</p>    
-                    <p className={styles.aired}><b>Aired:</b> {showData.premiered} - {showData.ended ?? "Stil Airing"}</p>
-                    <p className={styles.length}><b>Episode length:</b> {showData.runtime} minutes</p>
-                    <p className={styles.language}><b>Language:</b> {showData.language}</p>
-                    <p className={styles.network}><b>Aired on:</b> {showData.network.name}</p>
-                
+                    <p className={styles.status}><b>Status:</b> {showData.status ?? "N/A"}</p>
+                    <p className={styles.rating}><b>Rating:</b> {showData.rating?.average ?? "N/A"} / 10</p>    
+                    <p className={styles.aired}><b>Aired:</b> {showData.premiered ?? "N/A"} - {showData.ended ?? "Still Airing"}</p>
+                    <p className={styles.length}><b>Episode length:</b> {showData.runtime ?? "N/A"} minutes</p>
+                    <p className={styles.language}><b>Language:</b> {showData.language ?? "N/A"}</p>
+                    <p className={styles.network}><b>Aired on:</b> {showData.network?.name ?? showData.webChannel?.name ?? "Unknown"}</p>
                 </section>
-                <div className={styles.genreContianer}>
+                <div className={styles.genreContainer}>
                     <h3 className={styles.genreHeader}>Genres</h3>
                     <ul className={styles.genreList}>
-                        {showData.genres.map((genre, i ) => (
+                        {(showData.genres ?? []).map((genre, i ) => (
                             <li className={styles.Showgenres} key={i}>{genre}</li>
                         ))}
                     </ul>
