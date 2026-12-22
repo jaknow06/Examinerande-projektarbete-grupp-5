@@ -5,6 +5,8 @@ import { FavoritesContext } from "../context/FavoritesContext"
 import BackButton from "../components/BackButton";
 import placeholderImg from "../assets/placeholder.jpg"
 
+import favoriteIcon from "../assets/favorite.png"
+import notFavoriteIcon from "../assets/not-favorite.png"
 
 export default function Show() {
     const { id } = useParams();
@@ -47,7 +49,8 @@ export default function Show() {
                                 })
                             }
                         >
-                            {isFavorite ? "Remove favorite" : "Add Favorite"}
+                            <img title={isFavorite ? "Remove from favorites" : "Add to favorites"} className={styles.favoriteIcon} src={isFavorite ? favoriteIcon : notFavoriteIcon } alt={isFavorite ? "Remove favorite" : "Add favorite"} />
+                            {/* {isFavorite ? "Remove favorite" : "Add Favorite"} */}
                         </button>
                     </section>
                 

@@ -8,6 +8,13 @@
     flex: 1;
 }
 
+header {
+    display: flex;
+    justify-content: space-between;
+    background: var(--bg-secondary);
+    align-items: center;
+}
+
 .footer {
     padding: 20px;
     background: var(--bg-secondary);
