@@ -1,6 +1,6 @@
 # Examinerande projektarbete grupp-5
 
-### En kort beskrivning av appen och vilket API ni använder
+### Introduktion av appen och vilket API vi använder
 
 Vi har utvecklat en webbapp där användare kan utforska, söka efter och läsa information om TV-serier. Det går även att spara favoritserier i en egen samling och lägga till anteckningar. Appen sparar data som favoritserier och valt tema i localstorage.
 
@@ -24,9 +24,21 @@ npm run dev
  
 Öppna sedan adressen som visas i terminalen (oftast http://localhost:5173).
 
-### Vem som har vilken roll
+## Vem som har vilken roll och G / VG krav
+ - Roll 1 / Översikt ( Jakub )
+   - [x] G
+   - [x] VG
+ - Roll 2 / Detaljvy ( Elliot )
+   - [x] G
+   - [x] VG
+ - Roll 3 / Sök ( Adrian )
+   - [x] G
+   - [ ] VG
+ - Roll 4 / Min samling( Mikael )
+   - [x] G
+   - [x] VG
 
-### Kontraktet för Card och favoriter
+## Kontraktet för Card och favoriter
 Card komponenten ska ta in följande props:
 - Namm
 - ID
@@ -35,4 +47,3 @@ Card komponenten ska ta in följande props:
 - Status(om den fortfarnade sänds)
 - Genre
 
-### Vilka krav (G och VG) varje person har uppfyllt.
